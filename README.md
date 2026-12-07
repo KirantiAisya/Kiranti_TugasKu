@@ -17,7 +17,6 @@ Next.js (App Router, TypeScript) + Supabase (Auth, Postgres, RLS) sesuai
 - Tambah / edit / hapus tugas, alur status belum → dikerjakan → selesai
   (timestamp diisi trigger database)
 - Toggle **Sembunyikan tugas selesai** tersimpan di URL (`?hide_done=1`)
-- Notifikasi H-2 lewat email (Vercel Cron → `/api/cron/notify-h2` + Resend)
 
 ## Setup
 
@@ -42,10 +41,6 @@ Salin `.env.example` menjadi `.env.local` lalu isi:
 ```
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=   # server only, untuk cron
-RESEND_API_KEY=              # opsional saat development
-RESEND_FROM=                 # opsional
-CRON_SECRET=                 # bebas string acak
 ```
 
 ### 3. Jalankan
@@ -57,13 +52,6 @@ npm run dev
 
 Buka <http://localhost:3000/dashboard> (otomatis diarahkan ke `/login`).
 
-### 4. Notifikasi H-2 (produksi)
-
-- `vercel.json` sudah menjadwalkan cron tiap jam ke `/api/cron/notify-h2`.
-- Set environment variable `CRON_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, dan
-  `RESEND_API_KEY` di Vercel.
-- Verifikasi domain pengirim di Resend, lalu isi `RESEND_FROM`.
-
 ## Struktur
 
 ```
@@ -72,7 +60,6 @@ app/
   (auth)/register/         # halaman daftar akun baru
   (app)/dashboard/         # daftar tugas + ringkasan + filter
   (app)/tasks/             # new, [id], [id]/edit + server actions
-  api/cron/notify-h2/      # endpoint cron (server only)
 components/                # TaskCard, TaskForm, DeadlineBadge, dll.
 lib/                       # deadline, format WIB, validasi zod, supabase client
 supabase/                  # migrations + seed.sql

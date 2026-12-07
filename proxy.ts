@@ -11,7 +11,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Kecualikan asset statis dan API (endpoint cron memverifikasi sendiri)
+    // Kecualikan asset statis dan API
     '/((?!api/|_next/static|_next/image|favicon.ico|robots.txt).*)',
   ],
 }

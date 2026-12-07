@@ -50,7 +50,7 @@ export async function updateSession(request: NextRequest) {
     pathname.startsWith('/login/') ||
     pathname === '/register' ||
     pathname.startsWith('/register/')
-  // Rute publik: login, daftar, dan API (endpoint cron memverifikasi sendiri).
+  // Rute publik: login, daftar, dan API.
   const isPublicRoute = isAuthRoute || pathname.startsWith('/api/')
 
   if (!user && !isPublicRoute) {
