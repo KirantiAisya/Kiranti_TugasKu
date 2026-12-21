@@ -4,7 +4,7 @@ import { TaskForm } from '@/components/TaskForm'
 import { SubtaskManager } from '@/components/SubtaskManager'
 import type { Course, Subtask, Task } from '@/lib/types'
 
-export const metadata = { title: 'Ubah Misi' }
+export const metadata = { title: 'Ubah Tugas' }
 
 export const dynamic = 'force-dynamic'
 
@@ -43,7 +43,7 @@ export default async function EditTaskPage({
       <div>
         <p className="kt-eyebrow">Edit Tugas</p>
         <h1 className="mt-2 font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          Ubah Misi
+          Ubah Tugas
         </h1>
         <p className="mt-2 font-body text-base text-muted">{task.title}</p>
       </div>

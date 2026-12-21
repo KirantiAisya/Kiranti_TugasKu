@@ -43,7 +43,7 @@ export function StatusActions({
           {pending ? 'Memproses…' : (
             <>
               <PlayIcon className="h-4 w-4" />
-              Mulai Misi
+              Mulai Tugas
             </>
           )}
         </button>
@@ -58,7 +58,7 @@ export function StatusActions({
         {pending ? 'Memproses…' : (
           <>
             <CheckIcon className="h-4 w-4" />
-            Selesaikan Misi
+            Selesaikan Tugas
           </>
         )}
       </button>

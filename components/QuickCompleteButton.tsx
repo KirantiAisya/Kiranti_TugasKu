@@ -52,7 +52,7 @@ export function QuickCompleteButton({
         onChange={toggle}
       />
       <span>
-        {pending ? 'Memproses…' : completed ? 'Selesai' : 'Selesaikan Misi'}
+        {pending ? 'Memproses…' : completed ? 'Selesai' : 'Selesaikan Tugas'}
       </span>
     </label>
   )

@@ -32,7 +32,7 @@ export const taskStatusChipClass: Record<TaskStatus, string> = {
 }
 
 /**
- * Jenis misi memakai pill: netral (mandiri), Sky (kelompok),
+ * Jenis tugas memakai pill: netral (mandiri), Sky (kelompok),
  * dan Berry (projek — label bonus/spesial).
  */
 export const categoryChipClass: Record<TaskCategory, string> = {

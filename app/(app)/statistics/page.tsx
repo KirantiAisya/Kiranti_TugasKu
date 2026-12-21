@@ -161,18 +161,18 @@ export default async function StatisticsPage() {
             Statistik Produktivitas
           </h1>
           <p className="mt-2 font-body text-base text-muted">
-            Pantau ketepatan waktu, sebaran misi, dan tren penyelesaianmu.
+            Pantau ketepatan waktu, sebaran tugas, dan tren penyelesaianmu.
           </p>
         </div>
         <Link href="/dashboard" className={btnGhost}>
-          ← Kembali ke Papan Misi
+          ← Kembali ke Papan Tugas
         </Link>
       </div>
 
       {/* Ringkasan angka utama */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
         <MiniStat
-          label="Total Misi"
+          label="Total Tugas"
           value={tasks.length}
           tone="total"
           icon={<ClipboardListIcon className="h-5 w-5" />}
@@ -204,7 +204,7 @@ export default async function StatisticsPage() {
             Tingkat Ketepatan Waktu
           </h2>
           <p className="mt-1.5 font-body text-base text-muted">
-            Misi selesai sebelum/sepas tenggat dibanding total misi selesai.
+            Tugas selesai sebelum/sepas tenggat dibanding total tugas selesai.
           </p>
 
           <div className="mt-5 flex flex-col items-center gap-5 sm:flex-row lg:flex-col xl:flex-row">
@@ -239,7 +239,7 @@ export default async function StatisticsPage() {
 
           {completed.length === 0 ? (
             <p className="mt-4 font-body text-base text-muted">
-              Belum ada misi selesai. Selesaikan tugas pertamamu untuk melihat
+              Belum ada tugas selesai. Selesaikan tugas pertamamu untuk melihat
               statistik ketepatan waktu.
             </p>
           ) : null}
@@ -283,7 +283,7 @@ export default async function StatisticsPage() {
                 Tren penyelesaian 8 minggu
               </h3>
               <span className="font-mono text-sm text-muted">
-                maks. {maxWeeklyCount} misi/minggu
+                maks. {maxWeeklyCount} tugas/minggu
               </span>
             </div>
             <div className="mt-3 overflow-x-auto pb-1">
@@ -301,7 +301,7 @@ export default async function StatisticsPage() {
                     <div
                       key={`${item.label}-${index}`}
                       className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5"
-                      title={`${item.label}: ${item.count} misi selesai`}
+                      title={`${item.label}: ${item.count} tugas selesai`}
                     >
                       <span
                         className={`font-mono text-sm font-semibold tabular-nums ${
@@ -347,10 +347,10 @@ export default async function StatisticsPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-heading text-xl font-bold text-foreground">
-              Distribusi Misi per Mata Kuliah
+              Distribusi Tugas per Mata Kuliah
             </h2>
             <p className="mt-1.5 font-body text-base text-muted">
-              Jumlah misi selesai dibanding misi aktif di setiap mata kuliah.
+              Jumlah tugas selesai dibanding tugas aktif di setiap mata kuliah.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

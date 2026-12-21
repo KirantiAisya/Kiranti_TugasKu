@@ -45,7 +45,7 @@ export function ProgressNoteForm({
         maxLength={5000}
         value={note}
         onChange={(e) => setNote(e.target.value)}
-        placeholder="Tulis progres pengerjaan misi…"
+        placeholder="Tulis progres pengerjaan tugas…"
         className={inputClass}
       />
       {error ? (

@@ -203,7 +203,7 @@ export function TaskCalendar({
                       })}
                       {dayTasks.length > 3 ? (
                         <p className="px-1 font-body text-sm font-bold text-muted">
-                          +{dayTasks.length - 3} misi lain
+                          +{dayTasks.length - 3} tugas lain
                         </p>
                       ) : null}
                     </div>

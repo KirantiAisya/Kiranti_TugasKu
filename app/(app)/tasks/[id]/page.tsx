@@ -14,7 +14,7 @@ import { ProgressNoteForm } from '@/components/ProgressNoteForm'
 import { SubtaskManager } from '@/components/SubtaskManager'
 import { btnGhost, categoryChipClass } from '@/lib/ui'
 
-export const metadata = { title: 'Detail Misi' }
+export const metadata = { title: 'Detail Tugas' }
 
 export const dynamic = 'force-dynamic'
 
@@ -61,7 +61,7 @@ export default async function TaskDetailPage({
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="kt-eyebrow">Lembar Misi</p>
+          <p className="kt-eyebrow">Lembar Tugas</p>
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
             <h1 className="break-words font-heading text-3xl font-bold text-foreground sm:text-4xl">
               {task.title}
@@ -94,7 +94,7 @@ export default async function TaskDetailPage({
         <dl className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
           <div>
             <dt className="font-heading text-sm font-bold uppercase tracking-wider text-muted">
-              Jenis Misi
+              Jenis Tugas
             </dt>
             <dd className="mt-1.5">
               <span className={categoryChipClass[task.category]}>

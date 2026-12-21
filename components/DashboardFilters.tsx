@@ -85,7 +85,7 @@ export function DashboardFilters({
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Cari judul misi…"
+            placeholder="Cari judul tugas…"
             className={`${inputClass} pl-12`}
           />
         </div>
@@ -161,7 +161,7 @@ export function DashboardFilters({
       {hasActiveFilter ? (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
           <p className="font-body text-base text-muted">
-            Filter aktif — papan misi menampilkan hasil pencarian.
+            Filter aktif — papan tugas menampilkan hasil pencarian.
           </p>
           <button type="button" onClick={reset} className={btnGhost}>
             Reset Filter

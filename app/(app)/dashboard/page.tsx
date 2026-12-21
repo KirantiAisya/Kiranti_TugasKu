@@ -18,6 +18,7 @@ import { TaskCard } from '@/components/TaskCard'
 import { HideDoneToggle } from '@/components/HideDoneToggle'
 import { DashboardFilters } from '@/components/DashboardFilters'
 import { TaskCalendar } from '@/components/TaskCalendar'
+import { MotivationQuote } from '@/components/MotivationQuote'
 import {
   AlertTriangleIcon,
   ClipboardListIcon,
@@ -25,7 +26,7 @@ import {
 } from '@/components/Icons'
 import { btnPrimary } from '@/lib/ui'
 
-export const metadata = { title: 'Papan Misi' }
+export const metadata = { title: 'Papan Tugas' }
 
 // Halaman butuh sesi login + query realtime — jangan diprerender saat build.
 export const dynamic = 'force-dynamic'
@@ -176,22 +177,19 @@ export default async function DashboardPage({
         <div>
           <p className="kt-eyebrow">Dashboard Tugas Kuliah</p>
           <h1 className="mt-2 font-heading text-3xl font-bold text-foreground sm:text-4xl">
-            Papan Misi
+            Papan Tugas
           </h1>
-          <p className="mt-2 font-body text-base text-muted">
-            Daftar tugas kuliahmu tersusun sebagai misi — diurutkan dari tenggat
-            terdekat.
-          </p>
+          <MotivationQuote />
         </div>
         <Link href="/tasks/new" className={btnPrimary}>
-          + Tambah Misi
+          + Tambah Tugas
         </Link>
       </div>
 
       {/* Ringkasan (FR-02) */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         <SummaryCard
-          label="Misi Aktif"
+          label="Tugas Aktif"
           value={summary.aktif}
           icon={<ClipboardListIcon className="h-6 w-6" />}
           tone="active"
@@ -253,21 +251,21 @@ export default async function DashboardPage({
         <div className="kt-card border-dashed p-10 text-center">
           <p className="font-heading text-xl font-bold text-foreground">
             {tasks.length === 0
-              ? 'Belum ada misi.'
+              ? 'Belum ada tugas.'
               : hasActiveFilter
-                ? 'Tidak ada misi yang cocok dengan filter.'
-                : 'Tidak ada misi yang ditampilkan.'}
+                ? 'Tidak ada tugas yang cocok dengan filter.'
+                : 'Tidak ada tugas yang ditampilkan.'}
           </p>
           <p className="mt-2 font-body text-base text-muted">
             {tasks.length === 0
-              ? 'Papan misi masih kosong. Tambahkan tugas pertamamu agar tidak ada tenggat yang terlewat.'
+              ? 'Papan tugas masih kosong. Tambahkan tugas pertamamu agar tidak ada tenggat yang terlewat.'
               : hasActiveFilter
                 ? 'Coba ubah kata kunci/filter atau reset filter.'
                 : 'Coba matikan toggle "Sembunyikan tugas selesai".'}
           </p>
           {tasks.length === 0 ? (
             <Link href="/tasks/new" className={`${btnPrimary} mt-5 inline-flex`}>
-              + Tambah Misi
+              + Tambah Tugas
             </Link>
           ) : null}
         </div>

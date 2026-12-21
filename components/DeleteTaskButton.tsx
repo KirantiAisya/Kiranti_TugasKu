@@ -18,7 +18,7 @@ export function DeleteTaskButton({ id }: { id: string }) {
       onClick={() => {
         if (
           window.confirm(
-            'Hapus misi ini? Tindakan ini tidak bisa dibatalkan.'
+            'Hapus tugas ini? Tindakan ini tidak bisa dibatalkan.'
           )
         ) {
           startTransition(async () => {

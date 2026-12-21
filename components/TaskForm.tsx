@@ -125,7 +125,7 @@ export function TaskForm({
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="kt-card space-y-6">
       <div>
         <label htmlFor="title" className={labelClass}>
-          Judul Misi <span className="text-danger-text">*</span>
+          Judul Tugas <span className="text-danger-text">*</span>
         </label>
         <input
           id="title"
@@ -252,7 +252,7 @@ export function TaskForm({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="category" className={labelClass}>
-            Jenis Misi
+            Jenis Tugas
           </label>
           <select id="category" className={inputClass} {...register('category')}>
             {(Object.keys(categoryLabels) as Array<keyof typeof categoryLabels>).map(
@@ -342,7 +342,7 @@ export function TaskForm({
       ) : null}
 
       <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
-        <SubmitButton>{initial ? 'Simpan Perubahan' : 'Tambah Misi'}</SubmitButton>
+        <SubmitButton>{initial ? 'Simpan Perubahan' : 'Tambah Tugas'}</SubmitButton>
         <button
           type="button"
           disabled={pending}

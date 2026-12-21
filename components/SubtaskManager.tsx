@@ -61,7 +61,7 @@ export function SubtaskManager({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-heading text-xl font-bold text-foreground">
-          Rincian Misi / Checklist
+          Rincian Tugas / Checklist
         </h2>
         {total > 0 ? (
           <span className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-primary-text">
@@ -85,7 +85,7 @@ export function SubtaskManager({
 
       {total === 0 ? (
         <p className="font-body text-base text-muted">
-          Belum ada sub-tugas. Pecah misi besar menjadi langkah-langkah kecil.
+          Belum ada sub-tugas. Pecah tugas besar menjadi langkah-langkah kecil.
         </p>
       ) : (
         <ul className="space-y-2.5">
