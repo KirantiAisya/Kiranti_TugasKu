@@ -215,7 +215,7 @@ export default async function StatisticsPage() {
                   <CheckIcon className="h-5 w-5" />
                   Tepat waktu
                 </dt>
-                <dd className="font-heading text-lg font-bold tabular-nums">
+                <dd className="font-mono text-lg font-bold tabular-nums">
                   {onTime}
                 </dd>
               </div>
@@ -224,13 +224,13 @@ export default async function StatisticsPage() {
                   <ClockIcon className="h-5 w-5" />
                   Terlambat
                 </dt>
-                <dd className="font-heading text-lg font-bold tabular-nums">
+                <dd className="font-mono text-lg font-bold tabular-nums">
                   {late}
                 </dd>
               </div>
               <div className="kt-subpanel flex items-center justify-between gap-3 px-4 py-2.5">
                 <dt className="font-bold text-muted">Total selesai</dt>
-                <dd className="font-heading text-lg font-bold tabular-nums text-foreground">
+                <dd className="font-mono text-lg font-bold tabular-nums text-foreground">
                   {completed.length}
                 </dd>
               </div>
@@ -397,11 +397,11 @@ export default async function StatisticsPage() {
                       ) : null}
                     </div>
                     <p className="font-body text-base text-muted">
-                      <span className="font-heading font-bold text-foreground">
+                      <span className="font-mono font-bold text-foreground">
                         {stat.completed}
                       </span>{' '}
                       selesai ·{' '}
-                      <span className="font-heading font-bold text-foreground">
+                      <span className="font-mono font-bold text-foreground">
                         {stat.active}
                       </span>{' '}
                       aktif · total {stat.total}
