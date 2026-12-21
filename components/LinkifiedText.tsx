@@ -15,7 +15,7 @@ export function LinkifiedText({ text }: { text: string }) {
               href={urls[i]}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800"
+              className="kt-link break-all font-medium"
             >
               {urls[i]}
             </a>

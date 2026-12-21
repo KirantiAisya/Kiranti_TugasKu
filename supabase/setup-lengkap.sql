@@ -1,7 +1,9 @@
 -- ============================================================================
--- SETUP LENGKAP TUGASKU — jalankan SATU KALI di Supabase SQL Editor
+-- SETUP LENGKAP KALATUGAS — jalankan SATU KALI di Supabase SQL Editor
 --
 -- Isi: (1) bersihkan skema lama, (2) migrasi PRD 0001_init, (3) seed akun demo.
+-- Setelah script ini selesai, jalankan supabase/migrations/0002_features.sql
+-- untuk menambahkan tabel courses, subtasks, dan kolom baru pada tasks.
 -- Akun setelah seed:
 --   Email    : mahasiswa@example.com
 --   Password : Password123!
@@ -26,8 +28,10 @@ begin
 end $$;
 
 -- Tabel lama
+drop table if exists public.subtasks cascade;
 drop table if exists public.reminders cascade;
 drop table if exists public.tasks cascade;
+drop table if exists public.courses cascade;
 drop table if exists public.profiles cascade;
 
 -- View lama (bila ada)

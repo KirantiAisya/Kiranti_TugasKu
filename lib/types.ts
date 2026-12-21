@@ -3,14 +3,35 @@ import type { DeadlineStatus } from '@/lib/deadline'
 export type TaskCategory = 'mandiri' | 'kelompok' | 'projek'
 export type TaskStatus = 'belum_dikerjakan' | 'dikerjakan' | 'selesai'
 
+/** Baris tabel public.courses */
+export interface Course {
+  id: string
+  user_id: string
+  name: string
+  color: string
+  created_at: string
+}
+
+/** Baris tabel public.subtasks */
+export interface Subtask {
+  id: string
+  task_id: string
+  title: string
+  is_completed: boolean
+  position: number
+  created_at: string
+}
+
 /** Baris tabel public.tasks */
 export interface Task {
   id: string
   user_id: string
   title: string
   course_name: string
+  course_id: string | null
   category: TaskCategory
   notes: string | null
+  submission_url: string | null
   given_at: string
   deadline_at: string
   status: TaskStatus
@@ -26,6 +47,12 @@ export interface Task {
 /** Baris view public.tasks_with_status */
 export interface TaskWithStatus extends Task {
   deadline_status: DeadlineStatus
+}
+
+/** Tugas + relasi yang dipakai di dashboard/kartu tugas. */
+export interface TaskWithRelations extends TaskWithStatus {
+  course?: Course | null
+  subtasks?: Subtask[]
 }
 
 /** Baris tabel public.profiles */

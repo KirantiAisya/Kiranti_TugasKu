@@ -1,30 +1,48 @@
 import type { DeadlineStatus } from '@/lib/deadline'
+import {
+  AlertTriangleIcon,
+  CheckIcon,
+  ClockIcon,
+  ShieldCheckIcon,
+} from '@/components/Icons'
 
 const styles: Record<DeadlineStatus, string> = {
-  aman: 'bg-green-100 text-green-800 ring-green-600/20',
-  mendekati_deadline: 'bg-amber-100 text-amber-900 ring-amber-600/20',
-  terlewat: 'bg-red-100 text-red-800 ring-red-600/20',
-  selesai: 'bg-slate-100 text-slate-600 ring-slate-500/20',
+  aman: 'kt-chip kt-chip-primary',
+  mendekati_deadline: 'kt-chip kt-chip-danger',
+  terlewat: 'kt-chip kt-chip-danger kt-chip-danger-strong',
+  selesai: 'kt-chip kt-chip-success',
 }
 
-const labels: Record<DeadlineStatus, string> = {
+export const deadlineStatusLabels: Record<DeadlineStatus, string> = {
   aman: 'Aman',
-  mendekati_deadline: 'Mendekati Deadline',
+  mendekati_deadline: 'Mendesak',
   terlewat: 'Terlewat',
   selesai: 'Selesai',
 }
 
+export function DeadlineIcon({
+  status,
+  className = 'h-4 w-4',
+}: {
+  status: DeadlineStatus
+  className?: string
+}) {
+  if (status === 'selesai') return <CheckIcon className={className} />
+  if (status === 'mendekati_deadline') return <ClockIcon className={className} />
+  if (status === 'terlewat') return <AlertTriangleIcon className={className} />
+  return <ShieldCheckIcon className={className} />
+}
+
 /**
- * Badge status deadline (FR-03).
- * Selalu menampilkan teks status — bukan hanya warna — agar tetap
- * dapat diakses oleh pengguna dengan buta warna.
+ * Badge status deadline (FR-03): selalu memasangkan warna lembut, ikon,
+ * dan label teks agar tidak bergantung pada warna saja serta terbaca jelas
+ * di Light & Dark Mode.
  */
 export function DeadlineBadge({ status }: { status: DeadlineStatus }) {
   return (
-    <span
-      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${styles[status]}`}
-    >
-      {labels[status]}
+    <span className={styles[status]}>
+      <DeadlineIcon status={status} />
+      {deadlineStatusLabels[status]}
     </span>
   )
 }

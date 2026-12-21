@@ -3,11 +3,9 @@
 import { useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { setTaskStatusAction } from '@/app/(app)/tasks/actions'
-import { btnGhost } from '@/lib/ui'
+import { btnGhost, btnPrimary } from '@/lib/ui'
 import type { TaskStatus } from '@/lib/types'
-
-const btnDone =
-  'inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60'
+import { CheckIcon, PlayIcon } from '@/components/Icons'
 
 /**
  * Aksi perubahan status (FR-06):
@@ -42,17 +40,27 @@ export function StatusActions({
           className={btnGhost}
           onClick={() => setStatus('dikerjakan')}
         >
-          {pending ? 'Memproses…' : 'Tandai Dikerjakan'}
+          {pending ? 'Memproses…' : (
+            <>
+              <PlayIcon className="h-4 w-4" />
+              Mulai Misi
+            </>
+          )}
         </button>
       ) : null}
 
       <button
         type="button"
         disabled={pending}
-        className={btnDone}
+        className={`${btnPrimary} kt-btn-sm`}
         onClick={() => setStatus('selesai')}
       >
-        {pending ? 'Memproses…' : 'Tandai Selesai'}
+        {pending ? 'Memproses…' : (
+          <>
+            <CheckIcon className="h-4 w-4" />
+            Selesaikan Misi
+          </>
+        )}
       </button>
     </>
   )

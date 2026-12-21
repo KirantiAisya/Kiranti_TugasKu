@@ -1,4 +1,4 @@
-# TugasKu — Aplikasi Pencatatan Tugas Kuliah
+# KalaTugas — Aplikasi Pencatatan Tugas Kuliah Bernuansa Quest
 
 Next.js (App Router, TypeScript) + Supabase (Auth, Postgres, RLS) sesuai
 `PRD & Rancangan Database — Aplikasi Pencatatan Tugas Kuliah.md`.
@@ -17,6 +17,15 @@ Next.js (App Router, TypeScript) + Supabase (Auth, Postgres, RLS) sesuai
 - Tambah / edit / hapus tugas, alur status belum → dikerjakan → selesai
   (timestamp diisi trigger database)
 - Toggle **Sembunyikan tugas selesai** tersimpan di URL (`?hide_done=1`)
+- **Sub-tugas / checklist** dengan progress bar di kartu tugas, plus checkbox
+  aksi cepat "Tandai Selesai" langsung dari dashboard
+- **Tampilan Kalender** deadline bulanan (switch Daftar / Kalender, navigasi
+  bulan, tombol Hari Ini); klik tugas membuka halaman edit
+- **Mata kuliah terstruktur** (pilih yang ada atau tambah baru + warna badge),
+  **Link Pengumpulan**, serta pencarian judul dan filter mata kuliah / jenis
+  tugas / status di dashboard
+- **Halaman Statistik** (`/statistics`): on-time rate, distribusi tugas per
+  mata kuliah, ringkasan mingguan/bulanan, dan tren 8 minggu
 
 ## Setup
 
@@ -31,7 +40,14 @@ Next.js (App Router, TypeScript) + Supabase (Auth, Postgres, RLS) sesuai
    - Email: `mahasiswa@example.com`
    - Password: `Password123!`
 
-4. Ambil **Project URL** dan **anon key** dari
+4. Jalankan isi
+   [`supabase/migrations/0002_features.sql`](supabase/migrations/0002_features.sql)
+   untuk menambahkan tabel `courses`, `subtasks`, kolom `course_id` &
+   `submission_url` pada `tasks`, RLS policy, dan backfill mata kuliah dari
+   data tugas lama. Bila memakai `supabase db reset`, file migrasi di folder
+   `supabase/migrations/` berjalan otomatis berurutan.
+
+5. Ambil **Project URL** dan **anon key** dari
    *Project Settings → API*.
 
 ### 2. Environment variables
@@ -58,10 +74,11 @@ Buka <http://localhost:3000/dashboard> (otomatis diarahkan ke `/login`).
 app/
   (auth)/login/            # halaman login
   (auth)/register/         # halaman daftar akun baru
-  (app)/dashboard/         # daftar tugas + ringkasan + filter
+  (app)/dashboard/         # daftar/kalender tugas + ringkasan + filter
+  (app)/statistics/        # statistik produktivitas
   (app)/tasks/             # new, [id], [id]/edit + server actions
-components/                # TaskCard, TaskForm, DeadlineBadge, dll.
+components/                # TaskCard, TaskForm, TaskCalendar, dll.
 lib/                       # deadline, format WIB, validasi zod, supabase client
-supabase/                  # migrations + seed.sql
+supabase/                  # migrations (0001_init, 0002_features) + seed.sql
 proxy.ts                   # proteksi rute (pengganti middleware.ts di Next 16)
 ```

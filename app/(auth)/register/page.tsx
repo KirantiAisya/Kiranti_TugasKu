@@ -12,16 +12,20 @@ export default function RegisterPage() {
   )
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <h1 className="text-2xl font-bold text-slate-900">Buat Akun Baru</h1>
-      <p className="mt-1 text-sm text-slate-500">
-        Daftar dulu, lalu login untuk mulai mencatat tugas.
+    <div className="kt-card p-6 sm:p-8">
+      <p className="kt-eyebrow">Buat Akun</p>
+      <h1 className="mt-2 font-heading text-3xl font-bold text-foreground">
+        Buat Akun Baru
+      </h1>
+      <p className="mt-2 font-body text-base text-muted">
+        Daftar dulu, lalu login untuk mulai mencatat tugas kuliahmu.
       </p>
 
-      <form action={formAction} className="mt-6 space-y-4">
+      <form action={formAction} className="mt-6 space-y-5">
         <div>
           <label htmlFor="full_name" className={labelClass}>
-            Nama Lengkap <span className="text-slate-400">(opsional)</span>
+            Nama Lengkap{' '}
+            <span className="font-normal text-muted">(opsional)</span>
           </label>
           <input
             id="full_name"
@@ -84,7 +88,7 @@ export default function RegisterPage() {
         {state?.error ? (
           <p
             role="alert"
-            className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700"
+            className="kt-alert-danger px-4 py-3 font-body text-base font-bold"
           >
             {state.error}
           </p>
@@ -93,7 +97,7 @@ export default function RegisterPage() {
         {state?.message ? (
           <p
             role="status"
-            className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700"
+            className="kt-alert-success px-4 py-3 font-body text-base font-bold"
           >
             {state.message}
           </p>
@@ -108,12 +112,9 @@ export default function RegisterPage() {
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-slate-500">
+      <p className="mt-5 text-center font-body text-base text-muted">
         Sudah punya akun?{' '}
-        <Link
-          href="/login"
-          className="font-medium text-blue-600 underline-offset-2 hover:underline"
-        >
+        <Link href="/login" className="kt-link font-bold">
           Masuk di sini
         </Link>
       </p>

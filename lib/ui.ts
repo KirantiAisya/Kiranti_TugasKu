@@ -1,15 +1,42 @@
-/** Kelas Tailwind bersama agar tampilan konsisten */
+import type { TaskCategory, TaskStatus } from '@/lib/types'
 
-export const inputClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100'
+/** Kelas bersama KalaTugas agar tampilan konsisten di Light & Dark Mode. */
 
-export const labelClass = 'mb-1 block text-sm font-medium text-slate-700'
+export const inputClass = 'kt-input'
 
-export const btnPrimary =
-  'inline-flex items-center justify-center gap-1 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60'
+export const labelClass = 'kt-label'
 
-export const btnGhost =
-  'inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60'
+export const btnPrimary = 'kt-btn kt-btn-primary'
 
-export const btnDanger =
-  'inline-flex items-center justify-center gap-1 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60'
+export const btnSecondary = 'kt-btn kt-btn-secondary'
+
+export const btnGhost = 'kt-btn kt-btn-ghost'
+
+export const btnDanger = 'kt-btn kt-btn-danger'
+
+export const cardClass = 'kt-card'
+
+export const cardElevatedClass = 'kt-card kt-card-elevated kt-card-hover'
+
+export const cardAccentClass = 'kt-card kt-card-active'
+
+export const chipClass = 'kt-chip'
+
+export const chipActiveClass = 'kt-chip kt-chip-primary'
+
+/** Warna chip status pengerjaan tugas yang kontras di kedua tema. */
+export const taskStatusChipClass: Record<TaskStatus, string> = {
+  belum_dikerjakan: 'kt-chip kt-chip-neutral',
+  dikerjakan: 'kt-chip kt-chip-process',
+  selesai: 'kt-chip kt-chip-success',
+}
+
+/**
+ * Jenis misi memakai pill: netral (mandiri), Sky (kelompok),
+ * dan Berry (projek — label bonus/spesial).
+ */
+export const categoryChipClass: Record<TaskCategory, string> = {
+  mandiri: 'kt-chip kt-chip-neutral',
+  kelompok: 'kt-chip kt-chip-primary',
+  projek: 'kt-chip kt-chip-berry',
+}

@@ -12,13 +12,16 @@ export default function LoginPage() {
   )
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <h1 className="text-2xl font-bold text-slate-900">Masuk ke TugasKu</h1>
-      <p className="mt-1 text-sm text-slate-500">
-        Catat dan pantau deadline tugas kuliahmu.
+    <div className="kt-card p-6 sm:p-8">
+      <p className="kt-eyebrow">Selamat Datang</p>
+      <h1 className="mt-2 font-heading text-3xl font-bold text-foreground">
+        Masuk ke KalaTugas
+      </h1>
+      <p className="mt-2 font-body text-base text-muted">
+        Catat dan taklukkan tenggat tugas kuliahmu.
       </p>
 
-      <form action={formAction} className="mt-6 space-y-4">
+      <form action={formAction} className="mt-6 space-y-5">
         <div>
           <label htmlFor="email" className={labelClass}>
             Email
@@ -52,23 +55,24 @@ export default function LoginPage() {
         {state?.error ? (
           <p
             role="alert"
-            className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700"
+            className="kt-alert-danger px-4 py-3 font-body text-base font-bold"
           >
             {state.error}
           </p>
         ) : null}
 
-        <button type="submit" disabled={pending} className={`${btnPrimary} w-full`}>
+        <button
+          type="submit"
+          disabled={pending}
+          className={`${btnPrimary} w-full`}
+        >
           {pending ? 'Memproses…' : 'Masuk'}
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-slate-500">
+      <p className="mt-5 text-center font-body text-base text-muted">
         Belum punya akun?{' '}
-        <Link
-          href="/register"
-          className="font-medium text-blue-600 underline-offset-2 hover:underline"
-        >
+        <Link href="/register" className="kt-link font-bold">
           Daftar dulu
         </Link>
       </p>

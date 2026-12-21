@@ -1,4 +1,4 @@
--- 0001_init.sql — skema awal TugasKu (lihat PRD bagian 6.1)
+-- 0001_init.sql — skema awal KalaTugas (lihat PRD bagian 6.1)
 
 -- Enum
 create type public.task_category as enum ('mandiri', 'kelompok', 'projek');

@@ -4,6 +4,7 @@ import { useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { deleteTaskAction } from '@/app/(app)/tasks/actions'
 import { btnDanger } from '@/lib/ui'
+import { TrashIcon } from '@/components/Icons'
 
 export function DeleteTaskButton({ id }: { id: string }) {
   const router = useRouter()
@@ -17,7 +18,7 @@ export function DeleteTaskButton({ id }: { id: string }) {
       onClick={() => {
         if (
           window.confirm(
-            'Hapus tugas ini? Tindakan ini tidak bisa dibatalkan.'
+            'Hapus misi ini? Tindakan ini tidak bisa dibatalkan.'
           )
         ) {
           startTransition(async () => {
@@ -33,6 +34,7 @@ export function DeleteTaskButton({ id }: { id: string }) {
         }
       }}
     >
+      <TrashIcon className="h-4 w-4" />
       {pending ? 'Menghapus…' : 'Hapus'}
     </button>
   )

@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { TaskForm } from '@/components/TaskForm'
-import type { Task } from '@/lib/types'
+import { SubtaskManager } from '@/components/SubtaskManager'
+import type { Course, Subtask, Task } from '@/lib/types'
 
-export const metadata = { title: 'Edit Tugas' }
+export const metadata = { title: 'Ubah Misi' }
 
 export const dynamic = 'force-dynamic'
 
@@ -23,15 +24,33 @@ export default async function EditTaskPage({
 
   if (error || !data) notFound()
 
+  const [{ data: coursesData }, { data: subtasksData }] = await Promise.all([
+    supabase.from('courses').select('*').order('name', { ascending: true }),
+    supabase
+      .from('subtasks')
+      .select('*')
+      .eq('task_id', id)
+      .order('position', { ascending: true })
+      .order('created_at', { ascending: true }),
+  ])
+
   const task = data as Task
+  const courses = (coursesData ?? []) as Course[]
+  const subtasks = (subtasksData ?? []) as Subtask[]
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Edit Tugas</h1>
-        <p className="mt-1 text-sm text-slate-500">{task.title}</p>
+        <p className="kt-eyebrow">Edit Tugas</p>
+        <h1 className="mt-2 font-heading text-3xl font-bold text-foreground sm:text-4xl">
+          Ubah Misi
+        </h1>
+        <p className="mt-2 font-body text-base text-muted">{task.title}</p>
       </div>
-      <TaskForm initial={task} />
+      <TaskForm initial={task} courses={courses} />
+      <section className="kt-card">
+        <SubtaskManager taskId={task.id} subtasks={subtasks} />
+      </section>
     </div>
   )
 }

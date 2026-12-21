@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { updateProgressNoteAction } from '@/app/(app)/tasks/actions'
 import { inputClass, labelClass, btnPrimary } from '@/lib/ui'
+import { CheckIcon } from '@/components/Icons'
 
 /** Edit catatan progres — hanya saat tugas berstatus dikerjakan (FR-06). */
 export function ProgressNoteForm({
@@ -34,9 +35,9 @@ export function ProgressNoteForm({
   }
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       <label htmlFor="progress_note" className={labelClass}>
-        Catatan Progres
+        Catatan Perjalanan (Progres)
       </label>
       <textarea
         id="progress_note"
@@ -44,25 +45,28 @@ export function ProgressNoteForm({
         maxLength={5000}
         value={note}
         onChange={(e) => setNote(e.target.value)}
-        placeholder="Tulis progres pengerjaan…"
+        placeholder="Tulis progres pengerjaan misi…"
         className={inputClass}
       />
       {error ? (
-        <p role="alert" className="text-sm font-medium text-red-600">
+        <p role="alert" className="kt-error">
           {error}
         </p>
       ) : null}
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
           disabled={pending}
           onClick={save}
-          className={btnPrimary}
+          className={`${btnPrimary} kt-btn-sm`}
         >
           {pending ? 'Menyimpan…' : 'Simpan Catatan'}
         </button>
         {saved && !pending ? (
-          <span className="text-sm font-medium text-emerald-600">Tersimpan.</span>
+          <span className="inline-flex items-center gap-1.5 font-body text-base font-bold text-success">
+            <CheckIcon className="h-4 w-4" />
+            Tersimpan.
+          </span>
         ) : null}
       </div>
     </div>

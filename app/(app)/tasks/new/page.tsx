@@ -1,19 +1,32 @@
 import { TaskForm } from '@/components/TaskForm'
+import { createClient } from '@/lib/supabase/server'
+import type { Course } from '@/lib/types'
 
-export const metadata = { title: 'Tambah Tugas' }
+export const metadata = { title: 'Tambah Misi' }
 
 export const dynamic = 'force-dynamic'
 
-export default function NewTaskPage() {
+export default async function NewTaskPage() {
+  const supabase = await createClient()
+  const { data } = await supabase
+    .from('courses')
+    .select('*')
+    .order('name', { ascending: true })
+
+  const courses = (data ?? []) as Course[]
+
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Tambah Tugas</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Isi detail tugas kuliah beserta deadline-nya.
+        <p className="kt-eyebrow">Tugas Baru</p>
+        <h1 className="mt-2 font-heading text-3xl font-bold text-foreground sm:text-4xl">
+          Tambah Misi
+        </h1>
+        <p className="mt-2 font-body text-base text-muted">
+          Isi detail tugas kuliah beserta tenggatnya.
         </p>
       </div>
-      <TaskForm />
+      <TaskForm courses={courses} />
     </div>
   )
 }
