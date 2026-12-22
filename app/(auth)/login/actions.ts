@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { getSupabaseEnv } from '@/lib/supabase/config'
 
 export type LoginState = { error?: string } | null
 
@@ -18,6 +19,13 @@ export async function signIn(
 
   if (!email || !password) {
     return { error: 'Email dan password wajib diisi.' }
+  }
+
+  if (!getSupabaseEnv()) {
+    return {
+      error:
+        'Server belum terhubung ke Supabase. Buka /setup untuk melihat panduan konfigurasi.',
+    }
   }
 
   const supabase = await createClient()

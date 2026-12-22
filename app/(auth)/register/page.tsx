@@ -37,7 +37,7 @@ export default function RegisterPage() {
             Buat Akun Baru
           </h1>
           <p className="mt-2 font-body text-base text-muted">
-            Daftar dulu, lalu login untuk mulai mencatat tugas kuliahmu.
+            Isi data berikut — akun langsung aktif tanpa perlu konfirmasi email.
           </p>
 
           <form action={formAction} className="mt-6 space-y-5">

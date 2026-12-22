@@ -68,6 +68,37 @@ npm run dev
 
 Buka <http://localhost:3000/dashboard> (otomatis diarahkan ke `/login`).
 
+### 4. Deploy ke Vercel
+
+File `.env` / `.env.local` tidak ikut ter-push ke GitHub (sudah di-ignore).
+Karena itu variabel Supabase wajib ditambahkan manual di Vercel:
+
+1. Buka **Vercel Dashboard → project → Settings → Environment Variables**.
+2. Tambahkan untuk lingkungan **Production**, **Preview**, dan **Development**:
+
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://xxxxxxxx.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon / publishable key dari Supabase>
+   ```
+
+   Gunakan **Project URL** dan **anon / publishable key** dari Supabase
+   (*Project Settings → API*). Jangan memakai `service_role` key.
+
+3. Buka **Deployments → deployment terbaru → Redeploy**. Perubahan
+   environment variable baru berlaku setelah deploy ulang.
+4. Pastikan kedua file migrasi
+   [`0001_init.sql`](supabase/migrations/0001_init.sql) dan
+   [`0002_features.sql`](supabase/migrations/0002_features.sql) sudah dijalankan
+   di Supabase SQL Editor.
+5. Untuk fitur daftar akun dengan konfirmasi email, atur
+   **Supabase → Authentication → URL Configuration**:
+   - **Site URL**: `https://<domain-vercel-anda>`
+   - **Redirect URLs**: `https://<domain-vercel-anda>/**`
+
+Jika environment variable belum terbaca saat aplikasi dibuka, KalaTugas tidak
+lagi menampilkan error 500, melainkan mengarahkan ke `/setup` yang berisi
+panduan perbaikan dan status variabel yang terbaca di server.
+
 ## Struktur
 
 ```
@@ -77,6 +108,7 @@ app/
   (app)/dashboard/         # daftar/kalender tugas + ringkasan + filter
   (app)/statistics/        # statistik produktivitas
   (app)/tasks/             # new, [id], [id]/edit + server actions
+  setup/                   # panduan konfigurasi bila env Supabase belum terbaca
 components/                # TaskCard, TaskForm, TaskCalendar, dll.
 lib/                       # deadline, format WIB, validasi zod, supabase client
 supabase/                  # migrations (0001_init, 0002_features) + seed.sql

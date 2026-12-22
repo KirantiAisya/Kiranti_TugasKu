@@ -1,23 +1,31 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { getSupabaseEnv } from '@/lib/supabase/config'
 
 /**
  * Menyegarkan sesi Supabase di setiap request dan melindungi rute.
  * Dipanggil dari proxy.ts (pengganti middleware.ts di Next.js 16).
  */
 export async function updateSession(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request })
+  const pathname = request.nextUrl.pathname
+  const env = getSupabaseEnv()
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!env) {
+    // Tanpa konfigurasi Supabase, halaman login/dashboard tidak bisa berjalan.
+    // Arahkan ke halaman panduan alih-alih membiarkan Server Component melempar 500.
+    if (pathname === '/setup') {
+      return NextResponse.next({ request })
+    }
 
-  if (!url || !anonKey) {
-    // Biarkan aplikasi tetap merender; halaman yang butuh Supabase akan
-    // melempar error dengan pesan yang jelas.
-    return supabaseResponse
+    const setupUrl = request.nextUrl.clone()
+    setupUrl.pathname = '/setup'
+    setupUrl.search = ''
+    return NextResponse.redirect(setupUrl)
   }
 
-  const supabase = createServerClient(url, anonKey, {
+  let supabaseResponse = NextResponse.next({ request })
+
+  const supabase = createServerClient(env.url, env.anonKey, {
     cookies: {
       getAll() {
         return request.cookies.getAll()
@@ -44,7 +52,6 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const pathname = request.nextUrl.pathname
   const isAuthRoute =
     pathname === '/login' ||
     pathname.startsWith('/login/') ||

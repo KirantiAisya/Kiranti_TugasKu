@@ -1,14 +1,14 @@
 import { createBrowserClient } from '@supabase/ssr'
+import { getSupabaseEnv } from '@/lib/supabase/config'
 
 export function createClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  const env = getSupabaseEnv()
 
-  if (!url || !anonKey) {
+  if (!env) {
     throw new Error(
-      'NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY belum diisi. Salin .env.example menjadi .env.local lalu isi nilainya.'
+      'Konfigurasi Supabase belum lengkap. Isi NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY di Environment Variables Vercel, lalu redeploy. Panduan ada di /setup.'
     )
   }
 
-  return createBrowserClient(url, anonKey)
+  return createBrowserClient(env.url, env.anonKey)
 }
