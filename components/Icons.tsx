@@ -152,3 +152,51 @@ export function TrashIcon({ className = '' }: IconProps) {
     </svg>
   )
 }
+
+export function MailIcon({ className = '' }: IconProps) {
+  return (
+    <svg {...iconProps} className={`stroke-current ${className}`}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  )
+}
+
+export function LockIcon({ className = '' }: IconProps) {
+  return (
+    <svg {...iconProps} className={`stroke-current ${className}`}>
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      <path d="M12 14v3" />
+    </svg>
+  )
+}
+
+export function EyeIcon({ className = '' }: IconProps) {
+  return (
+    <svg {...iconProps} className={`stroke-current ${className}`}>
+      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </svg>
+  )
+}
+
+export function EyeOffIcon({ className = '' }: IconProps) {
+  return (
+    <svg {...iconProps} className={`stroke-current ${className}`}>
+      <path d="m3 3 18 18" />
+      <path d="M10.6 6.2A10.9 10.9 0 0 1 12 6c6.5 0 10 6 10 6a17.7 17.7 0 0 1-3.1 3.8" />
+      <path d="M6.1 6.1C3.4 7.8 2 12 2 12s3.5 6 10 6c1.4 0 2.7-.3 3.8-.8" />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+    </svg>
+  )
+}
+
+export function FlameIcon({ className = '' }: IconProps) {
+  return (
+    <svg {...iconProps} className={`stroke-current ${className}`}>
+      <path d="M12 22c4.4 0 7-2.8 7-6.5 0-2.8-1.5-5.1-4-7.5-.6 1.8-1.6 2.9-2.7 3.5.3-3.4-1.2-6.3-3.3-8.5.1 3-1.2 5.1-2.5 6.7C5.2 11.2 5 12.9 5 15.5 5 19.2 7.6 22 12 22Z" />
+      <path d="M12 22c2 0 3.5-1.4 3.5-3.5 0-1.4-.7-2.6-1.8-3.8-.3 1.2-.8 1.8-1.4 2.2.1-1.6-.6-3-1.5-4.1 0 1.5-.6 2.5-1.2 3.3-.6.8-.9 1.5-.9 2.4C8.7 20.6 10.1 22 12 22Z" />
+    </svg>
+  )
+}
